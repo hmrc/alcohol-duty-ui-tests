@@ -23,6 +23,8 @@ object ViewPastReturnsPage extends BasePage {
 
   override val url: String = TestConfiguration.url("alcohol-duty-returns-frontend") + "/check-your-returns"
 
+  val completeReturnUrl: String = "/before-you-start-your-return/" + periodKey
+
   def clickPreviousYearHyperlink(): Unit = {
     checkURL
     clickHyperlink(s"View $previousYear returns")
@@ -30,6 +32,6 @@ object ViewPastReturnsPage extends BasePage {
 
   def clickCompleteReturnHyperlink(): Unit = {
     checkURL
-    clickSpecificHyperlink("Complete return", 1)
+    clickSpecificHref(completeReturnUrl)
   }
 }

@@ -104,7 +104,7 @@ trait BasePage extends Page with PageObject with Matchers with BrowserDriver wit
 
   def clickHyperlink(text: String): Unit = click(By.linkText(text))
 
-  def clickSpecificHyperlink(text: String, index: Int): Unit = driver.findElements(By.linkText(text)).get(index).click()
+  def clickSpecificHref(text: String): Unit = driver.findElement(By.cssSelector(s"a[href*='${text}']")).click()
 
   def periodKey: String = {
     val adjustedYear = if (currentMonth <= 3) previousYear else year
